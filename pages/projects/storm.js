@@ -249,8 +249,8 @@ resource "azuread_user" "storm_user" {
                   The network security group had a rule allowing all inbound traffic, but an external nmap scan
                   showed all 1,000 scanned ports filtered. Reading back through the Terraform, I found the group had
                   been created without being associated with the subnet or the network interface, so its rules
-                  applied to nothing. With nothing explicitly allowing inbound traffic, Azure kept the VM&apos;s
-                  Standard public IP closed, as it does by default.
+                  applied to nothing. Standard SKU public IPs are secure by default: with no network security group
+                  attached to the subnet or network interface, Azure blocks all inbound traffic to them.
                 </p>
               </li>
               <li>
@@ -290,8 +290,11 @@ resource "azuread_user" "storm_user" {
               <li>
                 <b className="font-semibold">Moving Key Vault to RBAC failed on</b>{" "}
                 <C>roleAssignments/write</C>. Contributor deliberately can&apos;t create role assignments; if it could, it
-                could grant itself more access. I gave the service principal User Access Administrator, restricted so
-                it can&apos;t assign privileged roles, at subscription scope so it survived teardowns.
+                could grant itself more access. I gave the service principal User Access Administrator with Azure&apos;s
+                built-in condition that blocks assigning privileged administrator roles (Owner, User Access
+                Administrator, RBAC Administrator). I scoped it to the subscription because teardown destroys the
+                resource group, and an assignment scoped to that group went with it. That was a lab trade-off: the
+                pipeline can still assign any non-privileged role anywhere in the subscription.
               </li>
               <li>
                 <b className="font-semibold">Then the role landed on my own account.</b>{" "}
@@ -336,6 +339,11 @@ resource "azuread_user" "storm_user" {
               </li>
               <li>Confirm the VM&apos;s state after containment instead of inferring it from an nmap result.</li>
               <li>Test whether switching the rule to Deny cuts connections that are already established, not just new ones.</li>
+              <li>
+                Narrow the pipeline&apos;s role-assignment rights: limit the condition to the one role it assigns (Key
+                Vault Secrets Officer), and scope it to a resource group that outlives teardown or a subscription
+                dedicated to the lab.
+              </li>
               <li>Make teardown reliable enough that the portal is never the reset button.</li>
             </ul>
           </section>
@@ -343,8 +351,8 @@ resource "azuread_user" "storm_user" {
           <section aria-labelledby="slides" className="mt-20">
             <H2 id="slides">The original presentation</H2>
             <p className="mt-3 max-w-[720px] text-ink-2">
-              Slides from my internship demo, summer 2026, when I presented STORM to SOC analysts. Use the arrows, or
-              focus the viewer and use the arrow keys.
+              Slides from my internship demo, summer 2026, when I presented STORM to SOC analysts. Use the arrow buttons or
+              thumbnails; once one has focus, the arrow keys work too.
             </p>
             <div className="mt-6 max-w-[900px]">
               <SlideViewer slides={slides} label="STORM presentation slides" />

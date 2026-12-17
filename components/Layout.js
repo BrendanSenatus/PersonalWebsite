@@ -62,9 +62,12 @@ export default function Layout({ children }) {
               <li>
                 <a
                   href={site.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center underline-offset-[6px] no-underline hover:underline hover:decoration-rule hover:decoration-2"
                 >
                   Résumé
+                  <span className="sr-only"> (PDF, opens in a new tab)</span>
                 </a>
               </li>
             </ul>

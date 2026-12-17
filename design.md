@@ -57,6 +57,7 @@ Every factual sentence is one of: **measured** (a number we have), **observed** 
 - After containment: nmap reported the host as down (VM state not separately verified); the account showed Disabled in Entra (sessions not revoked; revocation was never built).
 - No claim every build was identical or teardown always succeeded.
 - It builds one Ubuntu 22.04 VM, from a single `main.tf`.
+- The pipeline's service principal has User Access Administrator with Azure's built-in "all roles except privileged administrator roles" condition, at subscription scope because teardown destroyed resource-group-scoped assignments. Present it as a lab trade-off, with narrowing it as a next step.
 
 **Home lab**
 - Two telemetry paths (host `auth.log`; network IDS `eve.json`), both shipped by standalone Filebeat. Elastic Agent + Fleet ran alongside for management; no claim about Fleet health or duplicate prevention.

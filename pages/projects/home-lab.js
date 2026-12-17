@@ -135,8 +135,8 @@ export default function HomeLab() {
               </li>
               <li>Elasticsearch and Kibana for storage and search, with Elastic Agent enrolled in Fleet</li>
               <li>
-                Two custom Kibana visualizations: <i>SSH Brute Force Attempts by Host</i>, which I added to
-                Filebeat&apos;s built-in SSH dashboard, and <i>Failed SSH Logins by Host</i>
+                Two custom Kibana visualizations: &ldquo;SSH Brute Force Attempts by Host&rdquo;, which I added to
+                Filebeat&apos;s built-in SSH dashboard, and &ldquo;Failed SSH Logins by Host&rdquo;
               </li>
             </ul>
           </section>
@@ -184,8 +184,8 @@ export default function HomeLab() {
                   />
                 </div>
                 <figcaption className="mt-3 max-w-[760px] text-[15px] text-ink-2">
-                  Filebeat&apos;s built-in SSH dashboard, extended with my own panel, <i>SSH Brute Force Attempts by
-                  Host</i>. The data comes from local test logins, which is why every attempt is from 127.0.0.1.
+                  Filebeat&apos;s built-in SSH dashboard, extended with my own panel, &ldquo;SSH Brute Force Attempts by
+                  Host&rdquo;. The data comes from local test logins, which is why every attempt is from 127.0.0.1.
                 </figcaption>
               </figure>
             </div>

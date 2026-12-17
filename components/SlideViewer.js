@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-// Slide carousel. Arrow keys work only while the viewer has focus, so the rest of the page keeps normal keyboard behavior.
+// Slide carousel. Arrow keys work while any of its controls has focus (key events bubble to the section),
+// so the rest of the page keeps normal keyboard behavior and the viewer adds no extra tab stop.
 export default function SlideViewer({ slides, label }) {
   const [index, setIndex] = useState(0);
   const count = slides.length;
@@ -20,32 +21,36 @@ export default function SlideViewer({ slides, label }) {
   };
 
   const navButton =
-    "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-ink/80 text-xl text-paper hover:bg-ink";
+    "flex h-11 w-11 items-center justify-center border border-ink text-lg hover:bg-ink hover:text-paper";
 
   return (
-    <section aria-roledescription="carousel" aria-label={label} tabIndex={0} onKeyDown={onKeyDown} className="outline-offset-4">
+    <section aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown}>
       <div className="border border-ink">
-        <div className="relative bg-white">
+        <div className="bg-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={slide.src} alt={slide.alt} width={720} height={405} className="block h-auto w-full" />
-          <button type="button" onClick={prev} aria-label="Previous slide" className={`${navButton} left-2`}>
-            ‹
-          </button>
-          <button type="button" onClick={next} aria-label="Next slide" className={`${navButton} right-2`}>
-            ›
-          </button>
         </div>
-        <div className="border-t border-rule px-5 py-4" aria-live="polite">
-          <p className="font-mono text-[13px] text-muted">
-            Slide {index + 1} of {count}
-          </p>
-          <p className="mt-1 text-[15px]">{slide.caption}</p>
-          {slide.lookingBack && (
-            <p className="mt-2 text-[15px] text-ink-2">
-              <span className="font-mono text-[13px] text-signal">Looking back: </span>
-              {slide.lookingBack}
+        <div className="flex items-start justify-between gap-4 border-t border-rule px-5 py-4">
+          <div aria-live="polite" className="min-w-0">
+            <p className="font-mono text-[13px] text-muted">
+              Slide {index + 1} of {count}
             </p>
-          )}
+            <p className="mt-1 text-[15px]">{slide.caption}</p>
+            {slide.lookingBack && (
+              <p className="mt-2 text-[15px] text-ink-2">
+                <span className="font-mono text-[13px] text-signal">Looking back: </span>
+                {slide.lookingBack}
+              </p>
+            )}
+          </div>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" onClick={prev} aria-label="Previous slide" className={navButton}>
+              <span aria-hidden="true">←</span>
+            </button>
+            <button type="button" onClick={next} aria-label="Next slide" className={navButton}>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
       </div>
       <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
