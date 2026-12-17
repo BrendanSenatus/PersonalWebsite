@@ -1,153 +1,116 @@
-import Image from "next/image";
+import Seo from "../components/Seo";
+import { ButtonLink, Label } from "../components/ui";
+import { site } from "../data/site";
 
-const skillGroups = [
+const skills = [
   {
-    heading: "Cloud Security & SOC",
-    items: ["Microsoft Sentinel (SIEM)", "Threat Detection", "Incident Response", "Cloud Security Monitoring (Azure)", "Suricata IDS/IPS", "Log Analysis"],
+    group: "Cloud and security operations",
+    items: ["Microsoft Azure", "Microsoft Entra ID", "Microsoft Sentinel", "Incident response", "Log analysis", "Suricata IDS"],
   },
   {
-    heading: "Automation & Infrastructure",
-    items: ["Terraform (IaC)", "GitLab CI/CD", "Bash", "PowerShell", "RBAC", "Secrets Management"],
+    group: "Automation and infrastructure",
+    items: ["Terraform", "GitLab CI/CD", "RBAC and least privilege", "Secrets management", "Python", "Bash", "Java"],
   },
   {
-    heading: "Platforms & Tools",
-    items: ["Azure", "AWS (exposure)", "Windows", "Linux", "ELK Stack", "VMware Fusion"],
+    group: "Monitoring",
+    items: ["Elasticsearch", "Kibana", "Filebeat", "Elastic Agent"],
   },
   {
-    heading: "Networking & Fundamentals",
-    items: ["TCP/IP", "DNS", "IAM", "CIA Triad", "Infrastructure Security"],
+    group: "Platforms and networking",
+    items: ["Linux (Ubuntu)", "Windows", "VMware Fusion", "AWS (internship exposure)", "TCP/IP", "DNS", "nmap"],
   },
 ];
 
-const certs = [
+const certifications = [
   { name: "CompTIA Security+", status: "Earned" },
   { name: "Microsoft Azure Fundamentals (AZ-900)", status: "In progress" },
-  { name: "AWS Certified Cloud Practitioner (CCP)", status: "In progress" },
+  { name: "AWS Certified Cloud Practitioner", status: "In progress" },
   { name: "TestOut Security Pro", status: "Earned" },
   { name: "TestOut Network Pro", status: "Earned" },
   { name: "Microsoft Office Specialist (Word, PowerPoint)", status: "Earned" },
 ];
 
+function H2({ children }) {
+  return <h2 className="font-serif text-[clamp(28px,3.4vw,36px)] font-medium leading-tight">{children}</h2>;
+}
+
 export default function About() {
   return (
-    <main className="min-h-screen bg-[#0f1117] text-white px-4 sm:px-8 py-10">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center">
-          <Image
-            src="/brendan-tight.jpg"
-            alt="Brendan Senatus Headshot"
-            width={160}
-            height={160}
-            className="rounded-full mx-auto mb-6 object-cover h-40 w-40"
-          />
-          <h1 className="text-4xl font-bold mb-6">About Me</h1>
+    <>
+      <Seo
+        title="About"
+        description="About Brendan Senatus: cybersecurity senior at Kennesaw State, graduating May 2027, former Centene cloud security intern."
+        path="/about"
+      />
+      <div className="wrap">
+        <header className="pb-10 pt-16">
+          <h1 className="font-serif text-[clamp(44px,6vw,64px)] font-medium leading-[1.05]">About</h1>
+        </header>
+
+        <div className="max-w-[720px] space-y-5 text-[18px] text-ink-2">
+          <p>
+            I&apos;m a senior at Kennesaw State University, majoring in cybersecurity with a minor in computer
+            science, and I graduate in May 2027. I spent summer 2026 as a Cloud &amp; AI Security Incident Response
+            Analyst Intern at Centene, where I built STORM.
+          </p>
+          <p>
+            Outside of class, I build security labs, like the home lab on this site. From 2024 to 2025 I was Event
+            Coordinator for the Kennesaw Society of Black Computing Professionals, where I helped set up a partnership
+            with Fiserv that brought mentorship, technical workshops, and résumé reviews to students in our chapter.
+          </p>
+          <p>
+            I&apos;ve taken part in the Symphona Leadership Program, and I competed in CyberPatriot in high school,
+            where my team reached the Platinum tier. Outside of tech, I&apos;m into basketball, music, and travel.
+          </p>
         </div>
 
-        <p className="mb-6 text-gray-300">
-          I&apos;m a rising senior Cybersecurity major at Kennesaw State University with a Computer Science
-          minor, graduating in May 2027. My focus is cloud security operations — helping people and
-          organizations detect, analyze, and respond to threats across platforms like Microsoft Sentinel,
-          Suricata, and the ELK Stack. I most recently interned at Centene as a Cloud &amp; AI Security
-          Incident Response Analyst.
-        </p>
-
-        <Image
-          src="/KSBCP.jpg"
-          alt="KSBCP Event"
-          width={700}
-          height={350}
-          className="rounded-xl mx-auto mb-6 object-cover w-full"
-        />
-
-        <p className="mb-6 text-gray-300">
-          Outside of class, I build virtualized security labs and serve as Event Coordinator for the Kennesaw
-          Society of Black Computing Professionals (KSBCP). I helped set up a partnership with Fiserv that brought
-          mentorship, technical workshops, and resume reviews to students in our chapter.
-        </p>
-
-        <p className="mb-10 text-gray-300">
-          I&apos;m also in the Symphona Leadership Program, and I competed in CyberPatriot in high school, where my
-          team reached the Platinum tier. Outside of tech, I&apos;m into basketball, music, and travel.
-        </p>
-
-        <figure className="mb-10">
-          <img
-            src="/brendan-summit.jpg"
-            alt="Brendan Senatus at Centene's 2026 Intern Summit holding a skateboard his team built"
-            className="rounded-xl mx-auto w-full max-w-[300px] border border-white/10"
-          />
-          <figcaption className="text-center text-sm text-gray-400 mt-3">
-            At Centene&apos;s 2026 Intern Summit, holding a skateboard my intern team designed and built.
-          </figcaption>
-        </figure>
-
-        {/* EDUCATION */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4">Education</h2>
-          <div className="bg-[#161a22] border border-white/10 rounded-2xl p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-lg font-bold">Kennesaw State University</h3>
-              <span className="text-sm text-gray-400 font-mono">May 2027</span>
+        <section aria-label="Education" className="mt-20">
+          <H2>Education</H2>
+          <div className="mt-6 border-t border-ink">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-5">
+              <div>
+                <p className="font-semibold">Kennesaw State University</p>
+                <p className="text-ink-2">B.S. Cybersecurity, minor in Computer Science</p>
+                <p className="mt-1 text-[15px] text-muted">President&apos;s List, Fall 2023 and Fall 2025</p>
+              </div>
+              <Label as="span">Expected May 2027</Label>
             </div>
-            <p className="text-blue-300">B.S. Cybersecurity, Minor in Computer Science</p>
-            <p className="text-sm text-gray-400 mt-2">Honors: President&apos;s List — Fall 2023</p>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-5">
+              <div>
+                <p className="font-semibold">Grayson Technical School</p>
+                <p className="text-ink-2">Cybersecurity Certificate</p>
+                <p className="mt-1 text-[15px] text-muted">CyberPatriot: Platinum tier (top 30% nationally)</p>
+              </div>
+              <Label as="span">2022 – 2023</Label>
+            </div>
           </div>
         </section>
 
-        {/* SKILLS */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4">Skills</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {skillGroups.map((group) => (
-              <div key={group.heading} className="bg-[#161a22] border border-white/10 rounded-2xl p-5">
-                <h3 className="text-sm font-semibold text-blue-300 uppercase tracking-wide mb-3">
-                  {group.heading}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="bg-[#1c2330] border border-white/10 text-gray-200 text-xs px-3 py-1 rounded-full"
-                    >
-                      {item}
-                    </span>
+        <section aria-label="Skills" className="mt-20">
+          <H2>Skills</H2>
+          <div className="mt-6 grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {skills.map((s) => (
+              <div key={s.group} className="border-t border-ink pt-4">
+                <Label as="h3" className="mb-3">
+                  {s.group}
+                </Label>
+                <ul className="space-y-1.5">
+                  {s.items.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
           </div>
         </section>
 
-        {/* CERTIFICATIONS */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold mb-4">Certifications</h2>
-          <div className="flex justify-center gap-6 mb-6">
-            <Image
-              src="/security-plus.png"
-              alt="CompTIA Security+"
-              width={90}
-              height={90}
-              className="rounded-full bg-white p-2"
-            />
-            <Image
-              src="/microsoft-azure-fundamentals.png"
-              alt="Microsoft Azure Fundamentals"
-              width={90}
-              height={90}
-              className="rounded-full bg-white p-2"
-            />
-          </div>
-          <ul className="bg-[#161a22] border border-white/10 rounded-2xl divide-y divide-white/10">
-            {certs.map((c) => (
-              <li key={c.name} className="flex items-center justify-between px-5 py-3">
-                <span className="text-gray-200">{c.name}</span>
-                <span
-                  className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                    c.status === "Earned"
-                      ? "bg-green-500/15 text-green-300"
-                      : "bg-amber-500/15 text-amber-300"
-                  }`}
-                >
+        <section aria-label="Certifications" className="mt-20">
+          <H2>Certifications</H2>
+          <ul className="mt-6 max-w-[720px] border-t border-ink">
+            {certifications.map((c) => (
+              <li key={c.name} className="flex flex-wrap items-baseline justify-between gap-x-6 border-b border-rule py-3">
+                <span>{c.name}</span>
+                <span className={`font-mono text-sm ${c.status === "Earned" ? "text-ink" : "text-muted"}`}>
                   {c.status}
                 </span>
               </li>
@@ -155,16 +118,12 @@ export default function About() {
           </ul>
         </section>
 
-        <div className="text-center">
-          <a
-            href="/resume.pdf"
-            download
-            className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg transition"
-          >
-            Download My Resume
-          </a>
+        <div className="mt-12">
+          <ButtonLink href={site.resume} download>
+            Download résumé
+          </ButtonLink>
         </div>
       </div>
-    </main>
+    </>
   );
 }

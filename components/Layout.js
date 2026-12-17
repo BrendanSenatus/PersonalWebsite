@@ -1,50 +1,101 @@
+import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { site } from "../data/site";
+
+const nav = [
+  { label: "Projects", href: "/projects" },
+  { label: "Experience", href: "/experience" },
+  { label: "About", href: "/about" },
+];
 
 export default function Layout({ children }) {
-  const router = useRouter();
-
-  const navLinks = [
-    { label: "Home", path: "/" },
-    { label: "Experience", path: "/experience" },
-    { label: "Projects", path: "/projects" },
-    { label: "About", path: "/about" },
-    { label: "Contact", path: "/contact" },
-  ];
-
-  const isActive = (path) =>
-    path === "/" ? router.pathname === "/" : router.pathname.startsWith(path);
+  const { pathname } = useRouter();
+  const isActive = (href) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0f1117] text-white font-inter">
-      <header className="sticky top-0 z-50 w-full bg-[#0f1117]/90 backdrop-blur border-b border-white/10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
-          <Link href="/" className="text-lg font-bold tracking-tight hover:text-gray-300 transition">
-            Brendan Senatus
+    <>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#F5F3EE" />
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta property="og:site_name" content={site.name} key="og:site_name" />
+        <meta property="og:type" content="website" key="og:type" />
+        <meta property="og:image" content={`${site.url}/og-image.png`} key="og:image" />
+        <meta property="og:image:width" content="1200" key="og:image:width" />
+        <meta property="og:image:height" content="630" key="og:image:height" />
+        <meta property="og:image:alt" content="Brendan Senatus, cloud security and incident response" key="og:image:alt" />
+        <meta name="twitter:card" content="summary_large_image" key="twitter:card" />
+      </Head>
+
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-paper"
+      >
+        Skip to content
+      </a>
+
+      <header className="wrap">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-ink py-3">
+          <Link href="/" className="py-2.5 font-serif text-xl font-semibold no-underline">
+            {site.name}
           </Link>
-          <nav className="flex flex-wrap gap-x-6 gap-y-1 text-base font-medium">
-            {navLinks.map(({ label, path }) => (
-              <Link
-                key={path}
-                href={path}
-                className={`transition duration-200 ${
-                  isActive(path)
-                    ? "text-white underline underline-offset-8 decoration-blue-400"
-                    : "text-gray-400 hover:text-white"
-                }`}
-              >
-                {label}
-              </Link>
-            ))}
+          <nav aria-label="Main">
+            <ul className="flex flex-wrap gap-x-7 text-[15px]">
+              {nav.map(({ label, href }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={isActive(href) ? "page" : undefined}
+                    className={`inline-flex min-h-[44px] items-center underline-offset-[6px] ${
+                      isActive(href)
+                        ? "underline decoration-signal decoration-2"
+                        : "no-underline hover:underline hover:decoration-rule hover:decoration-2"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={site.resume}
+                  className="inline-flex min-h-[44px] items-center underline-offset-[6px] no-underline hover:underline hover:decoration-rule hover:decoration-2"
+                >
+                  Résumé
+                </a>
+              </li>
+            </ul>
           </nav>
         </div>
       </header>
 
-      <main className="flex-1 w-full">{children}</main>
+      <main id="main">{children}</main>
 
-      <footer className="border-t border-white/10 py-6 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} Brendan Senatus · Cybersecurity
+      <footer className="wrap">
+        <div className="mt-24 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule pb-10 pt-4 text-[15px] text-muted">
+          <span>© {new Date().getFullYear()} {site.name}</span>
+          <ul className="flex flex-wrap gap-x-6">
+            <li>
+              <a href={`mailto:${site.email}`} className="inline-flex min-h-[44px] items-center">
+                Email
+              </a>
+            </li>
+            <li>
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center">
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center">
+                GitHub
+              </a>
+            </li>
+          </ul>
+        </div>
       </footer>
-    </div>
+    </>
   );
 }

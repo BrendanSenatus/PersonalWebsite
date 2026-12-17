@@ -1,0 +1,76 @@
+# Design rules for brendansenatus.com
+
+Every visual or copy change follows these rules, whoever makes it.
+
+## Who the site is for
+
+- **Recruiters and non-technical readers** skim for about 30 seconds. The first screen must show name, specialization, Centene, results, and availability, in plain language.
+- **Engineers and security leads** want depth: architecture, decisions, evidence, what went wrong, honest limitations. That lives on project pages.
+
+Each project page: plain-language short version first, technical detail after.
+
+## Tokens
+
+| Token | Value | Tailwind | Use |
+|---|---|---|---|
+| paper | `#F5F3EE` | `bg-paper` | Page background |
+| ink | `#1A1A1A` | `text-ink`, `border-ink`, `bg-ink` | Headings, body, primary buttons, heavy rules |
+| ink-2 | `#3D3B37` | `text-ink-2` | Secondary body text |
+| muted | `#5C5A55` | `text-muted` | Labels, metadata, captions |
+| rule | `#D8D4CA` | `border-rule` | Light dividers |
+| signal | `#A8321F` | `text-signal`, `border-signal` | The one accent. Use sparingly: the key metric, the Contain step, the availability marker, focus outlines |
+
+All text colors pass WCAG AA on paper.
+
+## Type
+
+- **Serif (Newsreader)** `font-serif`: name, headings, short-version paragraphs. Italic only for the specialization line.
+- **Sans (IBM Plex Sans)** `font-sans`: body, 17px, line-height 1.6.
+- **Mono (IBM Plex Mono)** `font-mono`: labels, metadata, stack lists, code, metrics. Sentence case.
+
+## Layout
+
+- Page column: `.wrap` (max 1120px, side padding `clamp(20px, 5vw, 48px)`).
+- Separate sections with thin rules (`border-rule`) or a heavy rule (`border-ink`) above a major block. No cards.
+- Buttons: square corners, at least 48px tall (`ButtonLink`). Every touch target at least 44px.
+- Sections stack and wrap at phone width (390px) with no horizontal scroll.
+
+## Banned
+
+- Dark backgrounds with neon or blue glow accents
+- Rounded bordered cards for every section; colored accent stripes on cards (left-border callouts included)
+- Emoji as icons
+- All-caps micro-labels
+- Purple or indigo gradients, glassmorphism
+- Scroll-reveal, fade-in, or page-transition animation
+- "Case file" terminology and decorative numbering
+- Invented metrics, testimonials, or claims (next section)
+
+## Accuracy rules
+
+Every factual sentence is one of: **measured** (a number we have), **observed** (seen in a scan, portal, log, or screenshot), **inference** (labeled as such), or **planned** (labeled as next steps). Anything else is cut.
+
+**STORM**
+- ~3 hrs → ~10 min is environment **setup** only, not the whole lifecycle.
+- Containment is operator-initiated infrastructure as code: Brendan changes a variable, the pipeline applies it after manual approval. Never imply it detects or triggers itself.
+- The compromise is simulated (an open inbound rule and an account treated as compromised). No claim an attacker signed in.
+- After containment: nmap reported the host as down (VM state not separately verified); the account showed Disabled in Entra (sessions not revoked; revocation was never built).
+- No claim every build was identical or teardown always succeeded.
+- It builds one Ubuntu 22.04 VM, from a single `main.tf`.
+
+**Home lab**
+- Two telemetry paths (host `auth.log`; network IDS `eve.json`), both shipped by standalone Filebeat. Elastic Agent + Fleet ran alongside for management; no claim about Fleet health or duplicate prevention.
+- The SSH dashboard is Filebeat's built-in one, extended with Brendan's custom Lens visualization "SSH Brute Force Attempts by Host". He also built "Failed SSH Logins by Host". Say "custom visualizations," not "custom dashboards."
+- Test data is local (127.0.0.1, test user) and from controlled IDS triggers. Don't attribute it to the Kali VM.
+- The missing-alerts problem has no single confirmed root cause; tell it as stage-by-stage troubleshooting. Don't claim which command freed the Filebeat lock.
+
+**Sentinel lab**
+- Built by following Mad Hat's three-part tutorial. Credit it; no claims beyond the repo README.
+
+**People and dates**
+- Centene internship: May–August 2026 (ended). KSBCP Event Coordinator: June 2024 – December 2025 (ended).
+- Don't name colleagues or mentors.
+
+## Voice
+
+Plain, specific, first person. No filler ("passionate," "leveraging," "cutting-edge"). Explain acronyms the first time on recruiter-facing text.
