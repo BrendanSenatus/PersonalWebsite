@@ -59,8 +59,8 @@ export default function About() {
             with Fiserv that brought mentorship, technical workshops, and résumé reviews to students in our chapter.
           </p>
           <p>
-            I&apos;ve taken part in the Symphona Leadership Program, and I competed in CyberPatriot in high school,
-            where my team reached the Platinum tier. Outside of tech, I&apos;m into basketball, music, and travel.
+            I attended the two-day Symphona Leadership Program, and I competed in CyberPatriot in high school, where
+            my team reached the Platinum tier. Outside of tech, I&apos;m into basketball, music, and travel.
           </p>
         </div>
 
