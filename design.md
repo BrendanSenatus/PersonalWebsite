@@ -67,8 +67,15 @@ Every factual sentence is one of: **measured** (a number we have), **observed** 
 **Sentinel lab**
 - Built by following Mad Hat's three-part tutorial. Credit it; no claims beyond the repo README.
 
+**BLAST RADIUS** (github.com/BrendanSenatus/blast-radius)
+- Done: Phase 0 (FastAPI on k3s; non-root, read-only filesystem, no capabilities, seccomp; Falco → Falcosidekick → Discord on a shell in the pod) and the start of Phase 1 (dedicated service account). Kubescape baseline: 53.85% (24 of 26 controls, 35 resources), from Brendan's audit.
+- Everything else in the README (RBAC, network policy, Kyverno, CI scanning, automated responder, AWS) is planned. Label it as next steps, never as done.
+
+**Handshake AI Fellowship**
+- AI Trainer & Reviewer, AI safety/security and coding, June–October 2026, remote. 70+ AI-generated code samples reviewed on a 1–7 rubric; agent actions assessed for security risk, most often over-scoped cloud permissions. Never name the AI labs or models behind the work.
+
 **People and dates**
-- Centene internship: May–August 2026 (ended). KSBCP Event Coordinator: June 2024 – December 2025 (ended).
+- Centene internship: May–August 2026 (ended). KSBCP Event Coordinator: June 2024 – December 2025 (ended). Home lab: March–May 2025.
 - Don't name colleagues or mentors.
 
 ## Voice

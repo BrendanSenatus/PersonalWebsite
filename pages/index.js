@@ -13,6 +13,7 @@ const credentials = [
 
 const experience = [
   { org: "Centene", role: "Cloud & AI Security Incident Response Analyst Intern", dates: "May–Aug 2026" },
+  { org: "Handshake AI Fellowship", role: "AI Trainer & Reviewer, AI safety and security", dates: "Jun–Oct 2026" },
   {
     org: "Kennesaw State University",
     role: "First-Year Researcher, adversarial attacks on AI in healthcare",
@@ -33,6 +34,10 @@ const principles = [
   {
     title: "Find where the signal stops",
     text: "When my home lab's IDS alerts weren't showing up in Kibana, I checked each stage in turn: the sensor's raw alerts, the log shipper, its connection to Elasticsearch, and the index Kibana was searching.",
+  },
+  {
+    title: "Scope access like it will be misused",
+    text: "Reviewing AI agents' actions in the Handshake AI Fellowship, the most common root cause of unsafe behavior was over-scoped permissions on cloud resources, the same lesson STORM's pipeline taught me. Least privilege applies to agents as much as to people.",
   },
 ];
 
@@ -175,9 +180,9 @@ export default function Home() {
           <SectionHeading id="more-title" className="mb-6">
             More projects
           </SectionHeading>
-          <div className="flex flex-wrap gap-x-12 gap-y-8">
+          <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {moreProjects.map((p) => (
-              <article key={p.slug} className="flex-[1_1_420px] border-t border-ink pt-5">
+              <article key={p.slug} className="border-t border-ink pt-5">
                 <Label>{p.context}</Label>
                 <h3 className="mt-2 font-serif text-[28px] font-medium leading-tight">{p.title}</h3>
                 <p className="mt-3 text-ink-2">{p.summary}</p>
@@ -198,9 +203,9 @@ export default function Home() {
           <SectionHeading id="approach-title" className="mb-6">
             How I approach security
           </SectionHeading>
-          <div className="flex flex-wrap gap-x-10 gap-y-8">
+          <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
             {principles.map((p) => (
-              <div key={p.title} className="flex-[1_1_280px] border-t border-ink pt-5">
+              <div key={p.title} className="border-t border-ink pt-5">
                 <h3 className="font-serif text-[22px] font-semibold leading-snug">{p.title}</h3>
                 <p className="mt-2.5 text-base text-ink-2">{p.text}</p>
               </div>

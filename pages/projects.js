@@ -7,7 +7,7 @@ export default function Projects() {
     <>
       <Seo
         title="Projects"
-        description="Cloud security projects by Brendan Senatus: STORM, an Azure incident-response lab built during his Centene internship, a security monitoring home lab, and a Microsoft Sentinel lab."
+        description="Cloud security projects by Brendan Senatus: STORM, an Azure incident-response lab built during his Centene internship; BLAST RADIUS, a Kubernetes security lab; a security monitoring home lab; and a Microsoft Sentinel lab."
         path="/projects"
       />
       <div className="wrap">

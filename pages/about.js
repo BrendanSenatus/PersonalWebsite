@@ -5,15 +5,15 @@ import { site } from "../data/site";
 const skills = [
   {
     group: "Cloud and security operations",
-    items: ["Microsoft Azure", "Microsoft Entra ID", "Microsoft Sentinel", "Incident response", "Log analysis", "Suricata IDS"],
+    items: ["Microsoft Azure", "Microsoft Entra ID", "Microsoft Sentinel and KQL", "Incident response", "Log analysis", "Kubescape"],
   },
   {
     group: "Automation and infrastructure",
-    items: ["Terraform", "GitLab CI/CD", "RBAC and least privilege", "Secrets management", "Python", "Bash", "Java"],
+    items: ["Terraform", "GitLab CI/CD", "Docker", "Kubernetes (k3s)", "RBAC and least privilege", "Secrets management", "Python", "Bash", "Java"],
   },
   {
-    group: "Monitoring",
-    items: ["Elasticsearch", "Kibana", "Filebeat", "Elastic Agent"],
+    group: "Detection and monitoring",
+    items: ["Suricata IDS", "Falco", "Elasticsearch", "Kibana", "Filebeat", "Elastic Agent"],
   },
   {
     group: "Platforms and networking",
@@ -51,10 +51,12 @@ export default function About() {
           <p>
             I&apos;m a senior at Kennesaw State University, majoring in cybersecurity with a minor in computer
             science, and I graduate in May 2027. I spent summer 2026 as a Cloud &amp; AI Security Incident Response
-            Analyst Intern at Centene, where I built STORM.
+            Analyst Intern at Centene, where I built STORM. From June to October 2026, I also reviewed AI agents and
+            AI-written code for security problems in the Handshake AI Fellowship.
           </p>
           <p>
-            Outside of class, I build security labs, like the home lab on this site. From 2024 to 2025 I was Event
+            Outside of class, I build security labs: right now that&apos;s BLAST RADIUS, a Kubernetes cluster I&apos;m
+            hardening one layer at a time. From 2024 to 2025 I was Event
             Coordinator for the Kennesaw Society of Black Computing Professionals, where I helped set up a partnership
             with Fiserv that brought mentorship, technical workshops, and résumé reviews to students in our chapter.
           </p>
@@ -68,15 +70,19 @@ export default function About() {
           <H2>Education</H2>
           <div className="mt-6 border-t border-ink">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-5">
-              <div>
+              <div className="min-w-0 flex-[1_1_480px]">
                 <p className="font-semibold">Kennesaw State University</p>
-                <p className="text-ink-2">B.S. Cybersecurity, minor in Computer Science</p>
+                <p className="text-ink-2">B.S. Cybersecurity, minor in Computer Science · Honors Program</p>
                 <p className="mt-1 text-[15px] text-muted">President&apos;s List, Fall 2023 and Fall 2025</p>
+                <p className="mt-1 text-[15px] text-muted">
+                  Coursework: Computer Networks, Network Security, Perimeter Defense, Incident Response &amp; Disaster
+                  Recovery, Operating Systems, Infrastructure Defense, Client Systems Security
+                </p>
               </div>
               <Label as="span">Expected May 2027</Label>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-5">
-              <div>
+              <div className="min-w-0 flex-[1_1_480px]">
                 <p className="font-semibold">Grayson Technical School</p>
                 <p className="text-ink-2">Cybersecurity Certificate</p>
                 <p className="mt-1 text-[15px] text-muted">CyberPatriot: Platinum tier (top 30% nationally)</p>

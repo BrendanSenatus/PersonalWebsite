@@ -10,6 +10,8 @@ const roles = [
     dates: "May 2026 – August 2026",
     bullets: [
       "Built STORM, an incident-response test environment on Azure using Terraform and GitLab CI/CD, cutting setup time from about three hours to about ten minutes. Containment actions (network isolation and account disablement) run through the pipeline behind manual approval.",
+      "Investigated repeated pipeline failures across configuration and cloud provider behavior, carrying each through root cause analysis to a documented fix.",
+      "Revised 3 incident response runbooks, keeping the procedures and checklists analysts follow during a live incident current and repeatable across the team.",
       "Presented STORM to SOC analysts, walking them through the automated setup and the engineering decisions behind it.",
       "Shadowed cloud security incident response analysts on live AWS and Azure tickets, seeing real detection and response workflows.",
       "Shadowed cloud security engineers on infrastructure changes and got exposure to AI security work.",
@@ -24,6 +26,15 @@ const roles = [
       caption: "At Centene's 2026 Intern Summit, holding a skateboard my intern team designed and built.",
       portrait: true,
     },
+  },
+  {
+    org: "Handshake AI Fellowship",
+    role: "AI Trainer & Reviewer: AI safety, security and coding · Remote",
+    dates: "June 2026 – October 2026",
+    bullets: [
+      "Assessed AI agents' actions for security risk, tracing unsafe behavior to its root cause in identity and access management, most often permissions on cloud resources scoped too broadly.",
+      "Reviewed and debugged 70+ code samples written by frontier AI models, scoring each on a 1–7 rubric and naming the specific failure behind every rejection.",
+    ],
   },
   {
     org: "Kennesaw State University",
@@ -57,7 +68,7 @@ export default function Experience() {
     <>
       <Seo
         title="Experience"
-        description="Brendan Senatus's experience: Cloud & AI Security Incident Response Analyst Intern at Centene, adversarial AI research at Kennesaw State, and KSBCP Event Coordinator."
+        description="Brendan Senatus's experience: Cloud & AI Security Incident Response Analyst Intern at Centene, AI trainer and reviewer for AI safety and security in the Handshake AI Fellowship, adversarial AI research at Kennesaw State, and KSBCP Event Coordinator."
         path="/experience"
       />
       <div className="wrap">
