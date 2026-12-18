@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Seo from "../components/Seo";
-import { ArrowLink, ButtonLink, Label } from "../components/ui";
+import { ArrowLink, Bullets, ButtonLink } from "../components/ui";
 import { site } from "../data/site";
 
 const roles = [
@@ -9,20 +9,20 @@ const roles = [
     role: "Cloud & AI Security Incident Response Analyst Intern",
     dates: "May 2026 – August 2026",
     bullets: [
-      "Built STORM, an incident-response test environment on Azure using Terraform and GitLab CI/CD, cutting setup time from about three hours to about ten minutes. Containment actions (network isolation and account disablement) run through the pipeline behind manual approval.",
-      "Built an automated containment action that disables a compromised identity in Microsoft Entra ID and switches a network security group rule to Deny, then verified each side: an external nmap scan against a deliberately exposed host for the network, and the account's status in Entra for the identity.",
+      "Independently built an Azure incident-response test environment using Terraform and GitLab CI/CD, demonstrating setup in approximately 10 minutes against an estimated 3-hour manual build.",
+      "Implemented manually approved network and identity containment through GitLab CI/CD, validating external reachability changes with Nmap and account disablement through Microsoft Entra ID.",
       "Diagnosed repeated CI/CD pipeline failures across configuration and cloud provider behavior, tracing causes including a region restriction, and carried each one through root cause analysis to a documented fix.",
       "Revised 3 incident response runbooks, keeping the technical documentation analysts follow during an investigation current and repeatable across the team.",
-      "Presented STORM to SOC analysts, walking them through the automated setup and the engineering decisions behind it.",
-      "Shadowed cloud security incident response analysts on live AWS and Azure tickets, seeing real detection and response workflows.",
-      "Shadowed cloud security engineers on infrastructure changes and got exposure to AI security work.",
       "Applied RBAC and managed secrets through CI/CD variables, and limited the pipeline identity's role-assignment rights with a condition that blocks privileged administrator roles.",
     ],
-    link: { href: "/projects/storm", label: "Read the STORM walkthrough" },
+    more: [
+      "Presented the environment to SOC analysts, explaining the automated deployment process and engineering decisions behind it.",
+      "Shadowed cloud security incident response analysts on live AWS and Azure tickets, seeing real detection and response workflows.",
+      "Shadowed cloud security engineers on infrastructure changes and got exposure to AI security work.",
+    ],
+    link: { href: "/projects/storm", label: "Read the walkthrough" },
     photo: {
       src: "/brendan-summit.jpg",
-      width: 1001,
-      height: 2103,
       alt: "Brendan at Centene's 2026 Intern Summit, wearing his intern badge and holding a skateboard",
       caption: "At Centene's 2026 Intern Summit, holding a skateboard my intern team designed and built.",
       portrait: true,
@@ -64,67 +64,119 @@ const roles = [
   },
 ];
 
+const bulletText = "text-[16px] leading-[25px] text-ink-2 lg:text-[18px] lg:leading-[29px]";
+
+function Portrait({ photo }) {
+  return (
+    <figure>
+      <div className="relative h-[250px] w-[180px] lg:h-[336px] lg:w-[240px]">
+        <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 240px, 180px" className="object-cover object-top" />
+      </div>
+      <figcaption className="cap mt-2 max-w-[240px]">{photo.caption}</figcaption>
+    </figure>
+  );
+}
+
+function Landscape({ photo }) {
+  return (
+    <figure className="max-w-[560px]">
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        className="h-auto w-full"
+      />
+      <figcaption className="cap mt-2">{photo.caption}</figcaption>
+    </figure>
+  );
+}
+
 export default function Experience() {
   return (
     <>
       <Seo
         title="Experience"
-        description="Brendan Senatus's experience: Cloud & AI Security Incident Response Analyst Intern at Centene, AI trainer and reviewer for AI safety and security in the Handshake AI Fellowship, adversarial AI research at Kennesaw State, and KSBCP Event Coordinator."
+        description="Brendan Senatus's experience: Cloud & AI Security Incident Response Analyst Intern at Centene, AI trainer and reviewer for AI safety, security and coding in the Handshake AI Fellowship, adversarial AI research at Kennesaw State, and KSBCP Event Coordinator."
         path="/experience"
       />
-      <div className="wrap">
-        <header className="pb-12 pt-16">
-          <h1 className="font-serif text-[clamp(44px,6vw,64px)] font-medium leading-[1.05]">Experience</h1>
-          <p className="mt-4 max-w-[640px] text-[19px] text-ink-2">{site.availability}</p>
-        </header>
 
+      <section aria-labelledby="page-title" className="bg-field text-on-field">
+        <div className="wrap pb-9 pt-7 lg:pb-16 lg:pt-14">
+          <h1 id="page-title" className="d text-[42px] leading-[46px] tracking-[-0.02em] lg:text-[64px] lg:leading-[66px]">
+            Experience
+          </h1>
+          <p className="mt-3.5 max-w-[640px] text-[17px] leading-[26px] text-on-field-2 lg:text-[20px] lg:leading-[30px]">
+            {site.availability}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <ButtonLink href={site.resume} variant="light" download>
+              Download résumé
+            </ButtonLink>
+            <ArrowLink href={site.linkedin} external className="text-[16px]">
+              LinkedIn
+            </ArrowLink>
+          </div>
+        </div>
+      </section>
+
+      <div className="wrap pb-24 pt-2 lg:pb-32 lg:pt-14">
         {roles.map((r, i) => (
           <section
             key={r.org}
             aria-labelledby={`role-${i}`}
-            className={`border-t border-ink py-10 ${i === roles.length - 1 ? "border-b border-b-rule" : ""}`}
+            className={`${i === 0 ? "border-t-2 border-ink" : "border-t border-rule"} pb-8 pt-6 lg:grid lg:gap-14 lg:pb-12 lg:pt-10 ${
+              r.photo?.portrait ? "lg:grid-cols-[300px_minmax(0,1fr)_240px]" : "lg:grid-cols-[300px_minmax(0,1fr)]"
+            }`}
           >
-            <div className="flex flex-wrap gap-x-12 gap-y-8">
-              <div className="min-w-0 flex-[1_1_520px]">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h2 id={`role-${i}`} className="font-serif text-[30px] font-medium leading-tight">
-                    {r.org}
-                  </h2>
-                  <Label as="span">{r.dates}</Label>
+            <div>
+              <h2 id={`role-${i}`} className="d text-[26px] leading-[30px] lg:text-[30px] lg:leading-[35px]">
+                {r.org}
+              </h2>
+              <p className="mt-2 text-[16px] font-semibold leading-6">{r.role}</p>
+              <p className="mt-1 text-[15px] font-semibold leading-[22px] text-brass-text">{r.dates}</p>
+            </div>
+            <div className="mt-4 max-w-[760px] lg:mt-0">
+              <Bullets items={r.bullets} className={bulletText} />
+              {r.more && (
+                <details className="group mt-1">
+                  <summary className="al list-none text-[16px]">
+                    <span className="group-open:hidden">Show {r.more.length} more</span>
+                    <span className="hidden group-open:inline">Show fewer</span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                      className="ml-1.5 h-4 w-4 fill-none stroke-current stroke-[1.75] [stroke-linecap:round] [stroke-linejoin:round] group-open:rotate-180"
+                    >
+                      <path d="M4 6l4 4 4-4" />
+                    </svg>
+                  </summary>
+                  <Bullets items={r.more} className={`mt-1 ${bulletText}`} />
+                </details>
+              )}
+              {r.link && (
+                <div className="mt-1">
+                  <ArrowLink href={r.link.href} className="text-[16px]">
+                    {r.link.label}
+                  </ArrowLink>
                 </div>
-                <p className="mt-1 font-medium">{r.role}</p>
-                <ul className="mt-5 list-disc space-y-2.5 pl-6 text-ink-2 marker:text-muted">
-                  {r.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-                {r.link && (
-                  <div className="mt-3">
-                    <ArrowLink href={r.link.href}>{r.link.label}</ArrowLink>
-                  </div>
-                )}
-              </div>
-              {r.photo && (
-                <figure className={r.photo.portrait ? "w-full max-w-[260px] flex-[0_1_260px]" : "w-full max-w-[420px] flex-[0_1_420px]"}>
-                  <div className="border border-ink">
-                    <Image
-                      src={r.photo.src}
-                      alt={r.photo.alt}
-                      width={r.photo.width}
-                      height={r.photo.height}
-                      sizes={r.photo.portrait ? "260px" : "420px"}
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  <figcaption className="mt-2 text-[15px] text-muted">{r.photo.caption}</figcaption>
-                </figure>
+              )}
+              {r.photo && !r.photo.portrait && (
+                <div className="mt-6 lg:mt-7">
+                  <Landscape photo={r.photo} />
+                </div>
               )}
             </div>
+            {r.photo?.portrait && (
+              <div className="mt-6 lg:mt-0">
+                <Portrait photo={r.photo} />
+              </div>
+            )}
           </section>
         ))}
-
-        <div className="mt-10">
-          <ButtonLink href={site.resume} download>
+        <div className="border-t border-rule pt-7">
+          <ButtonLink href={site.resume} variant="dark" download>
             Download résumé
           </ButtonLink>
         </div>

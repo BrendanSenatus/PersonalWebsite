@@ -1,23 +1,22 @@
 import "../styles/globals.css";
-import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk, DM_Mono } from "next/font/google";
 import Layout from "../components/Layout";
 
-const serif = Newsreader({
+// Display: Bricolage Grotesque, set narrow (wdth 85) with optical sizes. See design.md.
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-serif",
+  axes: ["opsz", "wdth"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const sans = IBM_Plex_Sans({
+const sans = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+const mono = DM_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-mono",
@@ -26,7 +25,7 @@ const mono = IBM_Plex_Mono({
 
 export default function App({ Component, pageProps }) {
   return (
-    <div className={`${serif.variable} ${sans.variable} ${mono.variable} font-sans`}>
+    <div className={`${display.variable} ${sans.variable} ${mono.variable} font-sans`}>
       <Layout>
         <Component {...pageProps} />
       </Layout>
