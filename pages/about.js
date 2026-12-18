@@ -51,8 +51,8 @@ export default function About() {
           <p>
             I&apos;m a senior at Kennesaw State University, majoring in cybersecurity with a minor in computer
             science, and I graduate in May 2027. I spent summer 2026 as a Cloud &amp; AI Security Incident Response
-            Analyst Intern at Centene, where I built STORM. From June to October 2026, I also reviewed AI agents and
-            AI-written code for security problems in the Handshake AI Fellowship.
+            Analyst Intern at Centene, where I built STORM. From June to October 2026, I also assessed AI agents&apos;
+            actions for security risk and reviewed AI-written code for correctness in the Handshake AI Fellowship.
           </p>
           <p>
             Outside of class, I build security labs: right now that&apos;s BLAST RADIUS, a Kubernetes cluster I&apos;m

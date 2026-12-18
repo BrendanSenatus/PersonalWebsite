@@ -25,7 +25,7 @@ const experience = [
 const principles = [
   {
     title: "Verify from the attacker's side",
-    text: "My first external scan of STORM showed every port filtered, even though its network rule allowed all inbound traffic. The security group had never been attached to the subnet. I check that a control is enforced, not just configured.",
+    text: "My first external scan of STORM came back with all 1,000 scanned ports filtered, even though its network rule allowed all inbound traffic. The security group had never been attached to the subnet. I check that a control is enforced, not just configured.",
   },
   {
     title: "Keep a person behind destructive changes",
@@ -126,8 +126,8 @@ export default function Home() {
           <p className="mt-7 max-w-[780px] font-serif text-[21px] leading-[1.55]">
             Security teams rehearse incident response in test environments. Building one by hand took about three
             hours. I automated the setup with Terraform and GitLab CI/CD, cutting it to about ten minutes. Containment
-            runs through the same pipeline: I change two settings in code, approve the run, and it blocks inbound
-            network access and disables the user account treated as compromised.
+            runs through the same pipeline: I change two settings in code, approve the run, and it blocks new
+            inbound connections and disables the user account treated as compromised.
           </p>
           <div className="mt-10">
             <StormLifecycle />

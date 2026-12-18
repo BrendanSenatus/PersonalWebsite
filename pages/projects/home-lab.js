@@ -192,7 +192,7 @@ export default function HomeLab() {
           </section>
 
           <section aria-labelledby="wrong" className="mt-20">
-            <H2 id="wrong">What went wrong: alerts that never reached the SIEM</H2>
+            <H2 id="wrong">What went wrong: Suricata alerts that didn&apos;t show up in Kibana</H2>
             <p className="mt-3 max-w-[720px] text-ink-2">
               Suricata was raising alerts, but Kibana showed nothing. Instead of assuming the detector was broken, I
               worked through the pipeline one stage at a time:
@@ -231,9 +231,10 @@ export default function HomeLab() {
           <section aria-labelledby="disk" className="mt-20">
             <H2 id="disk">Another one: Elasticsearch ran out of room</H2>
             <p className="mt-3 max-w-[760px] text-ink-2">
-              The server&apos;s disk filled up: 93% of 9.8 GB was in use when I checked. As a disk nears full,
-              Elasticsearch protects itself by making its indices read-only, which broke Kibana. I worked through
-              cleaning up storage and recovering the services, and Elasticsearch came back. In a real deployment
+              The server&apos;s disk filled up: 93% of 9.8 GB was in use when I checked, and Kibana had stopped working.
+              Elasticsearch protects itself as a disk nears full; by default it makes indices read-only at 95%. I
+              didn&apos;t capture an error confirming that&apos;s what happened, but after I cleaned up storage and
+              recovered the services, Elasticsearch came back. In a real deployment
               that&apos;s a log retention problem: storage has to be planned and monitored, or the monitoring itself goes
               down.
             </p>

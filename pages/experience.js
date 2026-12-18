@@ -10,13 +10,13 @@ const roles = [
     dates: "May 2026 – August 2026",
     bullets: [
       "Built STORM, an incident-response test environment on Azure using Terraform and GitLab CI/CD, cutting setup time from about three hours to about ten minutes. Containment actions (network isolation and account disablement) run through the pipeline behind manual approval.",
-      "Built an automated containment action that disables a compromised identity in Microsoft Entra ID and closes a network security group rule, then validated it with nmap against a deliberately exposed host.",
+      "Built an automated containment action that disables a compromised identity in Microsoft Entra ID and switches a network security group rule to Deny, then verified each side: an external nmap scan against a deliberately exposed host for the network, and the account's status in Entra for the identity.",
       "Diagnosed repeated CI/CD pipeline failures across configuration and cloud provider behavior, tracing causes including a region restriction, and carried each one through root cause analysis to a documented fix.",
       "Revised 3 incident response runbooks, keeping the technical documentation analysts follow during an investigation current and repeatable across the team.",
       "Presented STORM to SOC analysts, walking them through the automated setup and the engineering decisions behind it.",
       "Shadowed cloud security incident response analysts on live AWS and Azure tickets, seeing real detection and response workflows.",
       "Shadowed cloud security engineers on infrastructure changes and got exposure to AI security work.",
-      "Applied cloud security practices including RBAC, secrets management through CI/CD variables, and least-privilege access for the pipeline's identity.",
+      "Applied RBAC and managed secrets through CI/CD variables, and limited the pipeline identity's role-assignment rights with a condition that blocks privileged administrator roles.",
     ],
     link: { href: "/projects/storm", label: "Read the STORM walkthrough" },
     photo: {

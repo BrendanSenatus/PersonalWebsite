@@ -128,7 +128,7 @@ export default function Storm() {
               Security teams rehearse incident response in test environments. Building one by hand took about three
               hours and came out a little different depending on who built it. I automated the setup with Terraform
               and GitLab CI/CD, cutting it to about ten minutes. Containment runs through the same pipeline: I change
-              two settings in code, approve the run, and it blocks inbound network access and disables the user
+              two settings in code, approve the run, and it blocks new inbound connections and disables the user
               account treated as compromised.
             </p>
           </section>
@@ -277,13 +277,13 @@ resource "azuread_user" "storm_user" {
           <section aria-labelledby="iam" className="mt-20">
             <H2 id="iam">An identity lesson: getting the pipeline&apos;s permissions right</H2>
             <p className="mt-3 max-w-[720px] text-ink-2">
-              The pipeline runs as a service principal, and giving it the access it needed, and no more, took three
-              rounds.
+              The pipeline runs as a service principal. Getting its access right took three rounds, and it still ended up
+              with more than it strictly needs.
             </p>
             <ul className="mt-5 max-w-[760px] space-y-4">
               <li>
                 <b className="font-semibold">Terraform hit a 403 on the Entra ID user.</b> The service principal had
-                Contributor, an Azure resource role, but managing directory objects needs Microsoft Graph permissions:{" "}
+                Contributor, an Azure resource role, but managing directory objects takes Microsoft Graph permissions. I granted{" "}
                 <C>User.ReadWrite.All</C> and <C>Directory.Read.All</C> with admin consent, and later{" "}
                 <C>Application.ReadWrite.All</C> for the app registration.
               </li>

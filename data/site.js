@@ -34,7 +34,7 @@ export const projects = [
     shortTitle: "BLAST RADIUS",
     context: "Personal project · October 2026 – present",
     summary:
-      "A small Kubernetes (k3s) cluster I build, harden, attack and measure, one layer at a time. A Python FastAPI service runs as non-root with a read-only filesystem and no Linux capabilities. Falco watches it at runtime and alerts Discord within seconds when someone opens a shell in the pod. A Kubescape audit against NSA and CISA hardening guidance set a 53.85% baseline that I'm raising with least-privilege service accounts.",
+      "A small Kubernetes (k3s) cluster I build, harden, attack and measure, one layer at a time. A Python FastAPI service runs as non-root with a read-only filesystem and no Linux capabilities. Falco watches it at runtime and alerts Discord within seconds when someone opens a shell in the pod. A Kubescape audit against NSA and CISA hardening guidance set a 53.85% baseline that I'm now working to raise, starting with least-privilege service accounts.",
     stack: "k3s · Docker · FastAPI · Falco · Kubescape",
   },
   {
