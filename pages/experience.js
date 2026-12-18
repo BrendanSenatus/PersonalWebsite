@@ -58,8 +58,8 @@ const roles = [
       src: "/KSBCP.jpg",
       width: 1186,
       height: 614,
-      alt: "A group of KSBCP members at an event",
-      caption: "A KSBCP event.",
+      alt: "Brendan with fellow KSBCP executive board members at an event",
+      caption: "KSBCP e-board members and I.",
     },
   },
 ];
