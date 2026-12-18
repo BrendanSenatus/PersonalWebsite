@@ -3,33 +3,118 @@
 @tailwind utilities;
 
 @layer base {
+  /* The canvas is field green so short pages and overscroll match the header and footer; the body stays white */
   html {
     -webkit-text-size-adjust: 100%;
-    background: #f5f3ee;
+    background: #0f2620;
   }
   body {
-    @apply bg-paper text-ink antialiased;
+    @apply bg-white text-ink antialiased;
     font-size: 17px;
     line-height: 1.6;
   }
   a {
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
   }
   ::selection {
-    background: #a8321f;
-    color: #f5f3ee;
+    background: #d4af62;
+    color: #0f2620;
   }
   :focus-visible {
-    outline: 2px solid #a8321f;
+    outline: 2px solid #1d6b4c;
     outline-offset: 3px;
+  }
+  .bg-field :focus-visible {
+    outline-color: #d4af62;
+  }
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
 @layer components {
-  /* Page column: max 1120px with fluid side padding */
+  /* Page column: 1152px of content at desktop, fluid side padding */
   .wrap {
-    max-width: 70rem;
+    max-width: 80rem;
     margin-inline: auto;
-    padding-inline: clamp(20px, 5vw, 48px);
+    padding-inline: clamp(20px, 5vw, 64px);
+  }
+
+  /* Display face: Bricolage Grotesque, narrowed. Sizes come from utilities. */
+  .d,
+  .d-name,
+  .d-quote,
+  .d-small {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.012em;
+  }
+  .d {
+    font-variation-settings: "wdth" 85, "opsz" 48;
+    font-weight: 700;
+  }
+  .d-name {
+    font-variation-settings: "wdth" 85, "opsz" 96;
+    font-weight: 750;
+    letter-spacing: -0.022em;
+  }
+  .d-quote {
+    font-variation-settings: "wdth" 85, "opsz" 36;
+    font-weight: 600;
+  }
+  .d-small {
+    font-variation-settings: "wdth" 85, "opsz" 24;
+    font-weight: 700;
+  }
+  /* Bricolage draws "~" almost flat, so tildes in display type use the body face */
+  .tl {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-weight: 700;
+  }
+
+  /* Literal identifiers only: variable names, commands, CLI output */
+  .mo {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.86em;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Eyebrow: short sentence-case kicker above a heading */
+  .eb {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #7a5a17;
+  }
+  .bg-field .eb {
+    color: #d4af62;
+  }
+
+  /* Text link with an arrow, at least 44px tall for touch */
+  .al {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 650;
+    color: #1d6b4c;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+  }
+  .al:hover {
+    text-decoration-thickness: 2.5px;
+  }
+  .bg-field .al {
+    color: #f2f4f1;
+    text-decoration-color: #d4af62;
+  }
+
+  .cap {
+    font-size: 14px;
+    line-height: 20px;
+    color: #55675e;
   }
 }

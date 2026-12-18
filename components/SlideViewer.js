@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Arrow } from "./ui";
 
 // Slide carousel. Arrow keys work while any of its controls has focus (key events bubble to the section),
 // so the rest of the page keeps normal keyboard behavior and the viewer adds no extra tab stop.
@@ -21,39 +22,37 @@ export default function SlideViewer({ slides, label }) {
   };
 
   const navButton =
-    "flex h-11 w-11 items-center justify-center border border-ink text-lg hover:bg-ink hover:text-paper";
+    "flex h-12 w-12 flex-none items-center justify-center border-[1.5px] border-ink bg-white text-ink transition-colors hover:bg-ink hover:text-white";
 
   return (
     <section aria-roledescription="carousel" aria-label={label} onKeyDown={onKeyDown}>
-      <div className="border border-ink">
-        <div className="bg-white">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={slide.src} alt={slide.alt} width={720} height={405} className="block h-auto w-full" />
-        </div>
-        <div className="flex items-start justify-between gap-4 border-t border-rule px-5 py-4">
-          <div aria-live="polite" className="min-w-0">
-            <p className="font-mono text-[13px] text-muted">
-              Slide {index + 1} of {count}
+      <div className="border border-rule bg-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={slide.src} alt={slide.alt} width={720} height={405} className="block h-auto w-full" />
+      </div>
+      <div className="mt-3 flex items-start gap-3">
+        <button type="button" onClick={prev} aria-label="Previous slide" className={navButton}>
+          <Arrow direction="left" className="h-4 w-4" />
+        </button>
+        <button type="button" onClick={next} aria-label="Next slide" className={navButton}>
+          <Arrow direction="right" className="h-4 w-4" />
+        </button>
+        <div aria-live="polite" className="min-w-0 pt-0.5 text-[15px] leading-[22px] text-ink-2">
+          <p>
+            <b className="font-bold text-ink">
+              {index + 1} of {count}.
+            </b>{" "}
+            {slide.caption}
+          </p>
+          {slide.lookingBack && (
+            <p className="mt-2">
+              <span className="font-semibold text-brass-text">Looking back: </span>
+              {slide.lookingBack}
             </p>
-            <p className="mt-1 text-[15px]">{slide.caption}</p>
-            {slide.lookingBack && (
-              <p className="mt-2 text-[15px] text-ink-2">
-                <span className="font-mono text-[13px] text-signal">Looking back: </span>
-                {slide.lookingBack}
-              </p>
-            )}
-          </div>
-          <div className="flex shrink-0 gap-2">
-            <button type="button" onClick={prev} aria-label="Previous slide" className={navButton}>
-              <span aria-hidden="true">←</span>
-            </button>
-            <button type="button" onClick={next} aria-label="Next slide" className={navButton}>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
+          )}
         </div>
       </div>
-      <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-8">
+      <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
         {slides.map((s, i) => (
           <button
             key={s.src}
@@ -61,10 +60,12 @@ export default function SlideViewer({ slides, label }) {
             onClick={() => setIndex(i)}
             aria-label={`Go to slide ${i + 1}`}
             aria-current={i === index ? "true" : undefined}
-            className={`border ${i === index ? "border-signal ring-1 ring-signal" : "border-rule hover:border-ink"}`}
+            className={`h-[41px] w-[72px] flex-none bg-white p-0 sm:h-[45px] sm:w-20 ${
+              i === index ? "border-2 border-ink" : "border border-rule hover:border-ink"
+            }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.src} alt="" width={720} height={405} className="block h-auto w-full bg-white" />
+            <img src={s.src} alt="" width={720} height={405} className="block h-full w-full object-cover" />
           </button>
         ))}
       </div>

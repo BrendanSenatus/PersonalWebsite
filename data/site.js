@@ -9,21 +9,35 @@ export const site = {
   github: "https://github.com/BrendanSenatus",
   resume: "/resume.pdf",
   specialization: "Cloud security & incident response",
+  statement: "I check that a control is enforced, not just configured.",
   availability:
     "Graduating May 2027 and looking for full-time roles in cloud security engineering and incident response.",
   description:
     "Brendan Senatus builds and validates cloud security controls through infrastructure automation, threat detection and incident-response testing. Former Cloud & AI Security Incident Response Analyst Intern at Centene. Graduating May 2027.",
+  // Default link preview; pages can pass their own to <Seo>
+  ogImage: {
+    src: "/og-image.png",
+    alt: "Brendan Senatus, cloud security and incident response. A portrait beside the line: I check that a control is enforced, not just configured.",
+  },
+};
+
+// The Centene project's name. STORM was Brendan's team name at Centene and appears on the demo deck;
+// the URL (/projects/storm), the deck file and the Terraform variable names keep it.
+export const irLab = {
+  title: "Automated Incident Response Test Environment",
+  teamNote: "STORM, the name on my demo slides, was my team's name at Centene.",
 };
 
 export const projects = [
   {
     slug: "storm",
     href: "/projects/storm",
-    title: "STORM: an Azure incident-response lab, built and contained with code",
-    shortTitle: "STORM",
+    title: irLab.title,
+    shortTitle: "Incident-response test environment",
     context: "Centene internship · 2026",
     summary:
-      "An incident-response practice environment on Azure. I automated its setup with Terraform and GitLab CI/CD, cutting it from about three hours to about ten minutes, and containment runs through the same pipeline behind manual approval.",
+      "An incident-response practice environment on Azure. I automated its setup with Terraform and GitLab CI/CD: it deploys in about ten minutes, as demonstrated, where building it by hand was estimated at about three hours. Containment runs through the same pipeline behind manual approval.",
+    credit: "Designed and built on my own. STORM, on the demo slides, was my team's name at Centene.",
     stack: "Terraform · GitLab CI/CD · Azure",
   },
   {
@@ -60,3 +74,21 @@ export const projects = [
     stack: "Microsoft Sentinel · Log Analytics · Azure Monitor Agent",
   },
 ];
+
+// Evidence screenshots (from the demo deck). The lab's public IP and terminal prompt are removed from the nmap ones.
+export const evidence = {
+  nmapBefore: {
+    src: "/storm/evidence/nmap-before.png",
+    width: 1408,
+    height: 419,
+    phone: { src: "/storm/evidence/nmap-before-crop.png", width: 750, height: 171 },
+    alt: "nmap before containment: host is up, 22/tcp open ssh, OpenSSH 8.9p1 Ubuntu. The lab's IP address is covered.",
+  },
+  nmapAfter: {
+    src: "/storm/evidence/nmap-after.png",
+    width: 1076,
+    height: 116,
+    phone: { src: "/storm/evidence/nmap-after-crop.png", width: 750, height: 116 },
+    alt: "nmap after containment: Note: Host seems down. Nmap done: 1 IP address (0 hosts up) scanned.",
+  },
+};

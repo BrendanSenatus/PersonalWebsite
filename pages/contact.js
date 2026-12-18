@@ -6,32 +6,39 @@ export default function Contact() {
   return (
     <>
       <Seo title="Contact" description={`Contact Brendan Senatus. ${site.availability}`} path="/contact" />
-      <div className="wrap">
-        <section className="pb-8 pt-16">
-          <h1 className="font-serif text-[clamp(44px,6vw,64px)] font-medium leading-[1.05]">Let&apos;s connect.</h1>
-          <p className="mt-5 max-w-[620px] text-[19px] text-ink-2">
+      <section aria-labelledby="page-title" className="bg-field text-on-field">
+        <div className="wrap pb-16 pt-10 lg:pb-24 lg:pt-16">
+          <h1 id="page-title" className="d text-[42px] leading-[46px] tracking-[-0.02em] lg:text-[64px] lg:leading-[66px]">
+            Let&apos;s connect.
+          </h1>
+          <p className="mt-4 max-w-[620px] text-[17px] leading-[27px] text-on-field-2 lg:text-[20px] lg:leading-[31px]">
             I&apos;m graduating in May 2027 and looking for full-time roles in cloud security engineering and incident
             response.
           </p>
-          <p className="mt-6 font-mono text-[15px]">
-            <a href={`mailto:${site.email}`} className="underline decoration-rule decoration-2 hover:decoration-ink">
+          <p className="mt-6">
+            <a
+              href={`mailto:${site.email}`}
+              className="font-mono text-[15px] text-on-field underline decoration-brass decoration-[1.5px] underline-offset-[5px] [overflow-wrap:anywhere]"
+            >
               {site.email}
             </a>
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={`mailto:${site.email}`}>Email me</ButtonLink>
-            <ButtonLink href={site.linkedin} variant="secondary" external>
+          <div className="mt-8 grid gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+            <ButtonLink href={`mailto:${site.email}`} variant="light">
+              Email me
+            </ButtonLink>
+            <ButtonLink href={site.linkedin} variant="light-outline" external>
               LinkedIn
             </ButtonLink>
-            <ButtonLink href={site.github} variant="secondary" external>
+            <ButtonLink href={site.github} variant="light-outline" external>
               GitHub
             </ButtonLink>
-            <ButtonLink href={site.resume} variant="secondary" download>
+            <ButtonLink href={site.resume} variant="light-outline" download>
               Download résumé
             </ButtonLink>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }
