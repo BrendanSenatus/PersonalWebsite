@@ -5,26 +5,26 @@ import { site } from "../data/site";
 const skills = [
   {
     group: "Cloud and security operations",
-    items: ["Microsoft Azure", "Microsoft Entra ID", "Microsoft Sentinel and KQL", "Incident response", "Log analysis", "Kubescape"],
+    items: ["Microsoft Azure", "Microsoft Entra ID", "Microsoft Sentinel and KQL", "Incident response", "Root cause analysis", "MITRE ATT&CK", "Log analysis", "Kubescape"],
   },
   {
     group: "Automation and infrastructure",
-    items: ["Terraform", "GitLab CI/CD", "Docker", "Kubernetes (k3s)", "RBAC and least privilege", "Secrets management", "Python", "Bash", "Java"],
+    items: ["Terraform", "GitLab CI/CD", "Docker", "Kubernetes (k3s)", "RBAC and least privilege", "Secrets management", "Python", "Bash", "PowerShell", "Java"],
   },
   {
     group: "Detection and monitoring",
-    items: ["Suricata IDS", "Falco", "Elasticsearch", "Kibana", "Filebeat", "Elastic Agent"],
+    items: ["Suricata IDS", "Snort", "Falco", "Splunk", "Elasticsearch", "Kibana", "Filebeat", "Elastic Agent"],
   },
   {
     group: "Platforms and networking",
-    items: ["Linux (Ubuntu)", "Windows", "VMware Fusion", "AWS (internship exposure)", "TCP/IP", "DNS", "nmap"],
+    items: ["Linux (Ubuntu)", "Windows", "VMware Fusion", "AWS (internship exposure)", "TCP/IP", "DNS", "VLANs and network segmentation", "Firewalls (Cisco ASAv)", "nmap"],
   },
 ];
 
 const certifications = [
   { name: "CompTIA Security+", status: "Earned" },
-  { name: "Microsoft Azure Fundamentals (AZ-900)", status: "In progress" },
-  { name: "AWS Certified Cloud Practitioner", status: "In progress" },
+  { name: "Microsoft Azure Fundamentals (AZ-900)", status: "Exam December 2026" },
+  { name: "AWS Certified Cloud Practitioner", status: "Expected March 2027" },
   { name: "TestOut Security Pro", status: "Earned" },
   { name: "TestOut Network Pro", status: "Earned" },
   { name: "Microsoft Office Specialist (Word, PowerPoint)", status: "Earned" },
@@ -87,7 +87,7 @@ export default function About() {
                 <p className="text-ink-2">Cybersecurity Certificate</p>
                 <p className="mt-1 text-[15px] text-muted">CyberPatriot: Platinum tier (top 30% nationally)</p>
               </div>
-              <Label as="span">2022 – 2023</Label>
+              <Label as="span">August 2022 – May 2023</Label>
             </div>
           </div>
         </section>

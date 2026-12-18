@@ -66,7 +66,7 @@ Every factual sentence is one of: **measured** (a number we have), **observed** 
 - The missing-alerts problem has no single confirmed root cause; tell it as stage-by-stage troubleshooting. Don't claim which command freed the Filebeat lock.
 
 **Sentinel lab**
-- Built by following Mad Hat's three-part tutorial. Credit it; no claims beyond the repo README.
+- Built by following Mad Hat's three-part tutorial. Credit it; no claims beyond the repo README. The README says the rules alert on successful RDP sign-ins; don't call them brute-force detections.
 
 **BLAST RADIUS** (github.com/BrendanSenatus/blast-radius)
 - Done: Phase 0 (FastAPI on k3s; non-root, read-only filesystem, no capabilities, seccomp; Falco → Falcosidekick → Discord on a shell in the pod) and the start of Phase 1 (dedicated service account). Kubescape baseline: 53.85% (24 of 26 controls, 35 resources), from Brendan's audit.

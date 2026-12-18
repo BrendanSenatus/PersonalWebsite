@@ -10,8 +10,9 @@ const roles = [
     dates: "May 2026 – August 2026",
     bullets: [
       "Built STORM, an incident-response test environment on Azure using Terraform and GitLab CI/CD, cutting setup time from about three hours to about ten minutes. Containment actions (network isolation and account disablement) run through the pipeline behind manual approval.",
-      "Investigated repeated pipeline failures across configuration and cloud provider behavior, carrying each through root cause analysis to a documented fix.",
-      "Revised 3 incident response runbooks, keeping the procedures and checklists analysts follow during a live incident current and repeatable across the team.",
+      "Built an automated containment action that disables a compromised identity in Microsoft Entra ID and closes a network security group rule, then validated it with nmap against a deliberately exposed host.",
+      "Diagnosed repeated CI/CD pipeline failures across configuration and cloud provider behavior, tracing causes including a region restriction, and carried each one through root cause analysis to a documented fix.",
+      "Revised 3 incident response runbooks, keeping the technical documentation analysts follow during an investigation current and repeatable across the team.",
       "Presented STORM to SOC analysts, walking them through the automated setup and the engineering decisions behind it.",
       "Shadowed cloud security incident response analysts on live AWS and Azure tickets, seeing real detection and response workflows.",
       "Shadowed cloud security engineers on infrastructure changes and got exposure to AI security work.",

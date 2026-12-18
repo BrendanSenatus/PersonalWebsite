@@ -53,7 +53,7 @@ export const projects = [
     external: true,
     title: "Security operations lab on Microsoft Sentinel",
     shortTitle: "Microsoft Sentinel lab",
-    context: "Guided lab · 2025",
+    context: "Guided lab · February 2025",
     summary:
       "A Windows VM in Azure sends its event logs to Microsoft Sentinel, where custom detection rules raise alerts on successful RDP sign-ins.",
     credit: "Built by following Mad Hat's three-part Microsoft Sentinel tutorial.",
